@@ -1,29 +1,38 @@
 import { createBrowserRouter, Navigate,  RouterProvider } from 'react-router'
 import UserLayout from '../layouts/UserLayout'
+import { Suspense } from 'react'
+
+
+
+const Login = lazy(()=>import('../pages/Login'))
+const Home = lazy(()=>import('../pages/Home'))
+const Friends = lazy(()=>import('../pages/Friends'))
+const Profile = lazy(()=>import('../pages/Profile'))
 
 const guestRouter = createBrowserRouter([
-  { path : '/', element: <p>Login</p>},
+  { path : '/', element: <Login />},
   { path : '*', element: <Navigate to='/' /> }
 ])
 
 const userRouter = createBrowserRouter([
   { path : '/', element: <UserLayout />,
   children : [
-      { path : '', element: <p>Home page</p>},
-      { path : 'friends', element: <p>Friends page</p>},
-      { path : 'profile', element: <p>Profile page</p>},
+      { path : '', element: <Home />},
+      { path : 'friends', element: <Friends />},
+      { path : 'profile', element: <Profile /> },
       { path : '*', element: <Navigate to='/' /> },
     ]
   },
 
 ])
  function AppRouter() {
-  const user = {username : 'andy'}
+  const user = null
+  // const user = {username : 'andy'}
   const finalRouter = user ? userRouter : guestRouter
   return (
-    <div>
-      <RouterProvider router={finalRouter} />
-    </div>
+    <Suspense fallback={<div>Loading...</div>}>
+          <RouterProvider router={finalRouter} />
+    </Suspense>
   )
 }
 export default AppRouter
